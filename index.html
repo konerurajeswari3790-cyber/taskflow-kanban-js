@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Sprint &amp; Kanban Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1 class="app-title">TaskFlow</h1>
+    </div>
+
+    <form class="add-task-form" action="#" method="post">
+      <label class="visually-hidden" for="task-input">Task title</label>
+      <input
+        id="task-input"
+        class="task-input"
+        type="text"
+        name="title"
+        placeholder="Add a new task..."
+        autocomplete="off"
+      >
+
+      <label class="visually-hidden" for="priority-select">Priority</label>
+      <select id="priority-select" class="priority-select" name="priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <button class="add-task-btn" type="submit">Add</button>
+    </form>
+  </header>
+
+  <main class="board" aria-label="Kanban Board">
+    <section class="column" data-status="todo" aria-labelledby="heading-todo">
+      <header class="column-header">
+        <h2 id="heading-todo" class="column-title">
+          To Do <span class="task-count">(0)</span>
+        </h2>
+      </header>
+
+      <div class="task-list"></div>
+    </section>
+
+    <section class="column" data-status="doing" aria-labelledby="heading-doing">
+      <header class="column-header">
+        <h2 id="heading-doing" class="column-title">
+          In Progress <span class="task-count">(0)</span>
+        </h2>
+      </header>
+
+      <div class="task-list"></div>
+    </section>
+
+    <section class="column" data-status="done" aria-labelledby="heading-done">
+      <header class="column-header">
+        <h2 id="heading-done" class="column-title">
+          Done <span class="task-count">(0)</span>
+        </h2>
+      </header>
+
+      <div class="task-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
